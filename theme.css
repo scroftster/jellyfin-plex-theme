@@ -828,3 +828,57 @@ div[data-role="controlgroup"] a.ui-btn-active {
 #loginPage form {
   color: #eee;
 }
+
+/* ---------- User request: hide Favorites + keep libraries in left drawer ---------- */
+
+/* Hide Favorites in drawer/nav */
+a.navMenuOption[href*="favorites"],
+a.lnkMediaFolder[href*="favorites"],
+.navMenuOption.navMenuOption-favorites,
+button[data-id="favorites"] {
+  display: none !important;
+}
+
+/* Hide Favorites sections on Home */
+#homeTab .verticalSection-myFavorites,
+#homeTab .verticalSection.favoritesSection,
+#homeTab [data-section="favorites"],
+.sectionFavorites {
+  display: none !important;
+}
+
+/* Hide top Home/Favorites tab strip (Plex-like: use left drawer instead) */
+.skinHeader .headerTabs.sectionTabs {
+  display: none !important;
+}
+
+/* But keep tabs inside actual library/content pages (Suggestions/Title/Genres/Folders etc.) */
+.libraryPage .headerTabs.sectionTabs,
+.moviesPage .headerTabs.sectionTabs,
+.tvShowsPage .headerTabs.sectionTabs,
+.musicPage .headerTabs.sectionTabs,
+.liveTvPage .headerTabs.sectionTabs,
+.searchPage .headerTabs.sectionTabs,
+.userPreferencesPage .headerTabs.sectionTabs,
+body:not(.homePage) .mainAnimatedPage:not(.homePage) .headerTabs.sectionTabs {
+  display: flex !important;
+}
+
+/* Hide "My Media" (library cards) row on Home so libraries live in left drawer, not top */
+#homeTab .section0,
+#homeTab .myMediaSection,
+#homeTab .verticalSection-myMedia {
+  display: none !important;
+}
+
+/* Make drawer library entries prominent */
+.mainDrawer .navMenuOption.lnkMediaFolder {
+  display: flex !important;
+  font-size: 0.98rem;
+  padding: 0.72em 0.9em !important;
+}
+.mainDrawer .navMenuOption .navMenuOptionText {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
