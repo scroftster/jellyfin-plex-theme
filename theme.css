@@ -1,0 +1,830 @@
+/*
+ * Jellyfin Plex Theme
+ * A Plex-inspired dark theme for Jellyfin (10.9+ / 10.10 / 10.11).
+ *
+ * Install: Dashboard > General > Custom CSS
+ *   @import url("https://raw.githubusercontent.com/scroftster/jellyfin-plex-theme/main/theme.css");
+ *
+ * Or paste this file's contents directly into Custom CSS.
+ */
+
+:root {
+  /* Plex-inspired palette */
+  --plex-bg: #1f1f1f;
+  --plex-bg-dark: #141414;
+  --plex-bg-elevated: #2a2a2a;
+  --plex-bg-elevated-2: #333333;
+  --plex-bg-hover: #3a3a3a;
+  --plex-surface: #282828;
+  --plex-border: rgba(255, 255, 255, 0.08);
+  --plex-border-strong: rgba(255, 255, 255, 0.16);
+
+  --plex-text: #f1f1f1;
+  --plex-text-muted: #b3b3b3;
+  --plex-text-dim: #8a8a8a;
+
+  --plex-accent: #e5a00d;       /* Plex gold */
+  --plex-accent-hover: #f5b31a;
+  --plex-accent-soft: rgba(229, 160, 13, 0.18);
+  --plex-accent-soft-2: rgba(229, 160, 13, 0.10);
+
+  --plex-success: #4caf50;
+  --plex-danger: #e05252;
+  --plex-focus: rgba(229, 160, 13, 0.45);
+
+  --plex-radius: 8px;
+  --plex-radius-sm: 6px;
+  --plex-radius-lg: 12px;
+  --plex-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --plex-shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.35);
+  --plex-transition: 180ms cubic-bezier(0.2, 0, 0.1, 1);
+
+  /* Jellyfin theme variable overrides */
+  --theme-primary-color: #e5a00d;
+  --theme-primary-color-hue: 40;
+  --theme-accent-text-color: #e5a00d;
+  --jf-palette-primary-main: #e5a00d;
+  --jf-palette-primary-light: #f5b31a;
+  --jf-palette-primary-dark: #c4870a;
+}
+
+/* ---------- Base / background ---------- */
+html {
+  color-scheme: dark;
+}
+
+.backgroundContainer,
+html,
+body,
+.skinBody,
+.dashboardDocument,
+.mainAnimatedPages,
+.libraryDocument {
+  background-color: var(--plex-bg) !important;
+  color: var(--plex-text);
+}
+
+/* Subtle app background like Plex's dark canvas */
+.backgroundContainer.withBackdrop {
+  background: linear-gradient(to bottom, rgba(20,20,20,0.35), rgba(20,20,20,0.92) 45%, #141414 100%) !important;
+}
+
+.backdropImage {
+  filter: saturate(0.9) brightness(0.55);
+}
+
+.backdropContainer .blurhash-canvas {
+  opacity: 0.6;
+}
+
+/* ---------- Typography ---------- */
+body,
+h1, h2, h3, h4, h5, h6,
+html {
+  font-family: "Inter", "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  letter-spacing: 0.1px;
+}
+
+h1, h2, h3,
+.sectionTitle,
+.pageTitle {
+  font-weight: 600 !important;
+  color: var(--plex-text) !important;
+}
+
+.sectionTitle {
+  font-size: 1.35rem !important;
+  letter-spacing: 0;
+}
+
+.secondary,
+.fieldDescription,
+.listItemBodySecondary,
+.guideProgramSecondaryInfo,
+.cardText-secondary,
+.nowPlayingBarSecondaryText {
+  color: var(--plex-text-muted) !important;
+}
+
+/* ---------- Header / top bar ---------- */
+.skinHeader,
+.skinHeader.semiTransparent,
+.skinHeader-withBackground,
+.skinHeader.focuscontainer-x.skinHeader-withBackground.skinHeader-blurred {
+  background: rgba(20, 20, 20, 0.92) !important;
+  backdrop-filter: saturate(120%) blur(10px);
+  -webkit-backdrop-filter: saturate(120%) blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  box-shadow: 0 1px 0 rgba(0,0,0,0.4);
+}
+
+.skinHeader .emby-tab-button,
+.skinHeader .emby-button-foreground,
+.headerTabs .emby-tab-button {
+  color: #d6d6d6 !important;
+  font-weight: 500;
+}
+
+.skinHeader .emby-tab-button:hover,
+.headerTabs .emby-tab-button:hover {
+  color: #ffffff !important;
+}
+
+.emby-tab-button-active,
+.emby-tab-button.emby-tab-button-active {
+  color: #ffffff !important;
+}
+
+.emby-tab-button-active .emby-button-foreground {
+  color: #ffffff !important;
+}
+
+.emby-tabs-slider {
+  background: var(--plex-accent) !important;
+  height: 3px !important;
+  border-radius: 3px;
+}
+
+.headerTop .headerButton,
+.headerRight .paper-icon-button-light {
+  color: #d8d8d8 !important;
+}
+
+.headerTop .headerButton:hover,
+.headerRight .paper-icon-button-light:hover {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* ---------- Drawer / sidebar ---------- */
+.mainDrawer,
+.drawer-open,
+.drawer-docked,
+.MuiDrawer-paper {
+  background-color: #181818 !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+.mainDrawer-scrollContainer {
+  padding-top: 0.5em;
+}
+
+.navMenuOption,
+.MuiListItemButton-root {
+  border-radius: 6px !important;
+  margin: 2px 10px !important;
+  padding: 0.65em 0.9em !important;
+  color: #d2d2d2 !important;
+  font-weight: 500;
+}
+
+.navMenuOption:hover,
+.MuiListItemButton-root:hover {
+  background: rgba(255, 255, 255, 0.07) !important;
+  color: #ffffff !important;
+}
+
+.navMenuOption-selected,
+.Mui-selected,
+.MuiListItemButton-root.Mui-selected {
+  background: rgba(229, 160, 13, 0.14) !important;
+  color: #ffffff !important;
+}
+
+.navMenuOption-selected .navMenuOptionIcon,
+.Mui-selected .MuiListItemIcon-root {
+  color: var(--plex-accent) !important;
+}
+
+.navMenuOptionIcon {
+  color: #bdbdbd !important;
+}
+
+.sidebarHeader {
+  color: var(--plex-text-muted) !important;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+}
+
+/* ---------- Links / accents ---------- */
+a,
+.button-link,
+.cardText button,
+.itemAction.textActionButton {
+  color: inherit;
+}
+
+a:hover,
+.button-link:hover {
+  color: var(--plex-accent) !important;
+}
+
+.selectionCommandsPanel,
+.itemSelectionPanel {
+  background: #1a1a1a !important;
+  border-bottom: 1px solid var(--plex-border);
+}
+
+.countIndicator,
+.fullSyncIndicator,
+.playedIndicator,
+.mediaSourceIndicator {
+  background: var(--plex-accent) !important;
+  color: #111 !important;
+  font-weight: 700;
+}
+
+.playedIndicator {
+  background: rgba(229, 160, 13, 0.95) !important;
+}
+
+/* ---------- Cards / posters ---------- */
+.card {
+  transition: transform var(--plex-transition), filter var(--plex-transition);
+}
+
+.cardBox {
+  border-radius: var(--plex-radius) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  transition: transform var(--plex-transition);
+}
+
+.cardImageContainer,
+.cardPadder,
+.blurhash-canvas,
+.visualCardBox .cardImageContainer {
+  border-radius: var(--plex-radius) !important;
+}
+
+.cardOverlayContainer {
+  border-radius: var(--plex-radius) !important;
+  background: linear-gradient(to top, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.08) 55%, rgba(0,0,0,0.10) 100%) !important;
+  transition: opacity var(--plex-transition);
+}
+
+.card:hover .cardOverlayContainer,
+.card:focus-within .cardOverlayContainer {
+  background: linear-gradient(to top, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.10) 55%, rgba(0,0,0,0.18) 100%) !important;
+}
+
+/* Plex-like hover lift */
+.itemsContainer .card:hover,
+.itemsContainer .card:focus-within {
+  transform: translateY(-4px) scale(1.02);
+  z-index: 5;
+}
+
+.itemsContainer .card:hover .cardImageContainer,
+.itemsContainer .card:focus-within .cardImageContainer {
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+}
+
+.cardImageContainer {
+  transition: box-shadow var(--plex-transition), transform var(--plex-transition), filter var(--plex-transition);
+}
+
+.card:hover .cardImageContainer {
+  filter: brightness(1.03);
+}
+
+.cardText {
+  padding-top: 0.45em !important;
+}
+
+.cardText-first {
+  font-weight: 500 !important;
+  color: #efefef !important;
+}
+
+.cardText-secondary {
+  font-size: 0.86em !important;
+  color: #a8a8a8 !important;
+}
+
+.cardIndicators,
+.cardScalable .cardIndicators {
+  right: 0.45em;
+  top: 0.45em;
+}
+
+/* Play button on cards */
+.cardOverlayButton-br {
+  bottom: 0.6em;
+  right: 0.6em;
+}
+
+.cardOverlayFab-primary,
+.cardOverlayButton {
+  background: rgba(0, 0, 0, 0.45) !important;
+  color: #fff !important;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: 1px solid rgba(255,255,255,0.15);
+}
+
+.cardOverlayFab-primary:hover,
+.cardOverlayButton:hover {
+  background: var(--plex-accent) !important;
+  color: #111 !important;
+  border-color: var(--plex-accent);
+  transform: scale(1.06);
+}
+
+.cardOverlayFab-primary .material-icons,
+.cardOverlayButton .material-icons {
+  color: inherit !important;
+}
+
+/* ---------- Progress bars ---------- */
+.itemProgressBar,
+.innerCardFooter .itemProgressBar {
+  height: 4px !important;
+  background: rgba(255, 255, 255, 0.18) !important;
+}
+
+.itemProgressBarForeground {
+  background: var(--plex-accent) !important;
+}
+
+.playbackProgress > div,
+.sliderBubbleTrack .sliderBubbleFill,
+.mdl-slider-background-lower {
+  background-color: var(--plex-accent) !important;
+}
+
+.mdl-slider::-webkit-slider-thumb,
+.mdl-slider::-moz-range-thumb {
+  background: #fff !important;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.5);
+}
+
+/* ---------- Buttons ---------- */
+.emby-button,
+.button-flat,
+.raised {
+  border-radius: 6px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em;
+}
+
+.button-submit,
+.emby-button-foreground.button-submit,
+.raised.button-submit,
+.emby-button.show-focus:focus.raised,
+.emby-button.show-focus:focus.emby-button-raised {
+  background: var(--plex-accent) !important;
+  color: #1a1a1a !important;
+  border: none !important;
+}
+
+.button-submit:hover,
+.raised.button-submit:hover,
+.emby-button.show-focus:hover.raised {
+  background: var(--plex-accent-hover) !important;
+  color: #111 !important;
+}
+
+.button-cancel,
+.button-flat:not(.button-submit) {
+  color: #e6e6e6 !important;
+}
+
+.button-flat:hover,
+.emby-button:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.fab,
+.raised.mini.fab,
+.btnPlay.detailButton {
+  background: var(--plex-accent) !important;
+  color: #1a1a1a !important;
+}
+
+.fab:hover,
+.btnPlay.detailButton:hover {
+  background: var(--plex-accent-hover) !important;
+}
+
+/* Detail page primary play button */
+.btnPlay.detailButton,
+.mainDetailButtons .btnPlay {
+  border-radius: 6px !important;
+  padding-left: 1.2em !important;
+  padding-right: 1.2em !important;
+}
+
+/* ---------- Inputs / selects / checkboxes ---------- */
+.emby-input,
+.emby-textarea,
+.emby-select,
+.inputLabelFocused,
+.selectLabelFocused,
+.textareaLabelFocused {
+  color: var(--plex-text) !important;
+}
+
+.emby-input,
+.emby-textarea,
+.emby-select {
+  background: #2b2b2b !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 6px !important;
+}
+
+.emby-input:focus,
+.emby-textarea:focus,
+.emby-select:focus {
+  border-color: var(--plex-accent) !important;
+  box-shadow: 0 0 0 2px rgba(229, 160, 13, 0.18) !important;
+}
+
+.inputLabel,
+.selectLabel,
+.textareaLabel,
+.checkboxLabel {
+  color: #d8d8d8 !important;
+}
+
+.emby-select-withcolor > option {
+  background: #2a2a2a;
+  color: #fff;
+}
+
+.emby-checkbox:checked + span + .checkboxOutline,
+.emby-checkbox:checked + span + span + .checkboxOutline {
+  border-color: var(--plex-accent) !important;
+  background-color: var(--plex-accent) !important;
+}
+
+.checkboxIcon {
+  color: #111 !important;
+}
+
+.checkboxOutline {
+  border-color: rgba(255, 255, 255, 0.35) !important;
+  border-radius: 4px !important;
+}
+
+.emby-checkbox:focus + span + .checkboxOutline {
+  box-shadow: 0 0 0 3px rgba(229, 160, 13, 0.2);
+}
+
+/* ---------- Lists / tables / settings ---------- */
+.listItem {
+  border-radius: 6px;
+  color: var(--plex-text) !important;
+}
+
+.listItem:hover,
+.listItem:focus {
+  background: rgba(255, 255, 255, 0.06) !important;
+}
+
+.listItem-border {
+  border-color: rgba(255, 255, 255, 0.06) !important;
+}
+
+.listItemIcon:not(.listItemIcon-transparent) {
+  background: rgba(229, 160, 13, 0.16) !important;
+  color: var(--plex-accent) !important;
+}
+
+.paperList,
+.visualCardBox,
+.cardBox.visualCardBox {
+  background: #242424 !important;
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+  border-radius: var(--plex-radius) !important;
+}
+
+.collapseContent,
+.formDialogContent {
+  background: transparent;
+}
+
+/* Dashboard / settings */
+.dashboardSection .sectionTitle,
+.dashboardColumn .sectionTitle {
+  color: #f0f0f0 !important;
+}
+
+.infoBanner,
+.warningBanner {
+  border-radius: 8px;
+}
+
+/* ---------- Dialogs / menus ---------- */
+.dialog,
+.dialogBackdropOpened,
+.formDialogFooter:not(.formDialogFooter-clear),
+.formDialogHeader:not(.formDialogHeader-clear) {
+  background: #242424 !important;
+}
+
+.dialog {
+  border-radius: 10px !important;
+  border: 1px solid rgba(255, 255, 255, 0.07) !important;
+  box-shadow: var(--plex-shadow) !important;
+  color: var(--plex-text) !important;
+}
+
+.formDialogHeaderTitle,
+.dialog .dialogHeaderTitle {
+  color: #fff !important;
+}
+
+.actionSheet,
+.actionSheetContent {
+  background: #242424 !important;
+  color: var(--plex-text) !important;
+}
+
+.actionSheetMenuItem:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+.actionSheetMenuItem .listItemIcon {
+  color: #cfcfcf !important;
+}
+
+.dialogBackdrop {
+  background: rgba(0, 0, 0, 0.62) !important;
+}
+
+/* Toasts */
+.toast {
+  background: #333 !important;
+  color: #fff !important;
+  border-radius: 8px !important;
+  box-shadow: var(--plex-shadow-soft);
+}
+
+/* ---------- Detail page ---------- */
+.detailPageWrapperContainer {
+  background: transparent !important;
+}
+
+.layout-desktop .detailPagePrimaryContainer,
+.layout-tv .detailPagePrimaryContainer {
+  background: transparent !important;
+}
+
+.detailPageSecondaryContainer {
+  background: var(--plex-bg) !important;
+}
+
+.detailRibbon {
+  background: linear-gradient(to bottom, rgba(20,20,20,0.15), rgba(20,20,20,0.72) 60%, rgba(31,31,31,1) 100%) !important;
+}
+
+.itemBackdrop {
+  position: relative;
+}
+
+.itemBackdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(20,20,20,0.88) 0%, rgba(20,20,20,0.55) 32%, rgba(20,20,20,0.20) 62%, rgba(20,20,20,0.55) 100%),
+              linear-gradient(to top, rgba(31,31,31,1) 0%, rgba(31,31,31,0.0) 28%);
+  pointer-events: none;
+}
+
+.layout-desktop .itemBackdrop {
+  height: 52vh !important;
+}
+
+.itemName,
+.itemName.parentNameLast {
+  color: #fff !important;
+  font-weight: 700 !important;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+.itemMiscInfo,
+.itemMiscInfo-primary,
+.mediaInfoItem {
+  color: #d5d5d5 !important;
+}
+
+.mediaInfoOfficialRating {
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  border-radius: 4px;
+  padding: 0.05em 0.45em;
+  color: #e6e6e6 !important;
+}
+
+.starRatingContainer .material-icons {
+  color: var(--plex-accent) !important;
+}
+
+.detailSectionContent {
+  color: #d8d8d8 !important;
+}
+
+.trackSelections .selectContainer .selectLabel,
+.trackSelections .emby-select {
+  color: #e8e8e8 !important;
+}
+
+.itemTags .button-link {
+  color: #d7d7d7 !important;
+}
+
+.itemTags .button-link:hover {
+  color: var(--plex-accent) !important;
+}
+
+/* People/cast */
+.personCard .cardText-first {
+  color: #f0f0f0 !important;
+}
+
+/* ---------- OSD / player ---------- */
+.osdHeader,
+.videoOsdBottom {
+  background: linear-gradient(to bottom, rgba(0,0,0,0.72), rgba(0,0,0,0)) !important;
+}
+
+.videoOsdBottom {
+  background: linear-gradient(to top, rgba(0,0,0,0.82), rgba(0,0,0,0)) !important;
+  padding-bottom: 0.5em;
+}
+
+.osdControls .paper-icon-button-light,
+.osdTimeText,
+.osdVolumeSliderContainer,
+.osdHeader .pageTitle {
+  color: #fff !important;
+}
+
+.osdControls .paper-icon-button-light:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: var(--plex-accent) !important;
+}
+
+.mdl-slider-background-lower {
+  background-color: var(--plex-accent) !important;
+}
+
+.mdl-slider::-webkit-slider-thumb {
+  background: #fff !important;
+}
+
+.mdl-slider::-moz-range-thumb {
+  background: #fff !important;
+}
+
+.iconOsdProgressInner {
+  background: var(--plex-accent) !important;
+}
+
+.osdPoster img {
+  border-radius: 6px;
+}
+
+.upNextContainer {
+  background: rgba(24, 24, 24, 0.96) !important;
+  border-radius: 10px !important;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Now playing bar */
+.nowPlayingBar {
+  background: rgba(20, 20, 20, 0.96) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.nowPlayingBarText,
+.nowPlayingBarSecondaryText {
+  color: #eee !important;
+}
+
+/* ---------- Search / filters ---------- */
+.searchfields-icon {
+  color: #bdbdbd !important;
+}
+
+.emby-search-tab-button.emby-tab-button-active {
+  color: var(--plex-accent) !important;
+}
+
+.alphaPickerButton {
+  color: #bcbcbc !important;
+}
+
+.alphaPickerButton-selected,
+.alphaPickerButton-tv:focus {
+  color: var(--plex-accent) !important;
+  background: rgba(229, 160, 13, 0.12) !important;
+}
+
+.filterIndicator,
+.channelPrograms+.emby-checkbox-label .checkboxOutline,
+.filterButton-active {
+  color: var(--plex-accent) !important;
+}
+
+/* ---------- Dashboard admin ---------- */
+.dashboardDocument .content-primary,
+.dashboardDocument .readOnlyContent {
+  color: #ddd;
+}
+
+.sessionCardFooter {
+  background: #242424 !important;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+div[data-role="controlgroup"] a.ui-btn-active {
+  background: var(--plex-accent) !important;
+  color: #111 !important;
+}
+
+.navMenuOptionText {
+  color: inherit !important;
+}
+
+/* ---------- Scrollbars (WebKit) ---------- */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.32);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+/* ---------- Focus / accessibility ---------- */
+.button-submit:focus-visible,
+.emby-button:focus-visible,
+.emby-input:focus-visible,
+.emby-select:focus-visible,
+.paper-icon-button-light:focus-visible,
+.emby-tab-button:focus-visible,
+.card:focus-visible .cardBox {
+  outline: 2px solid var(--plex-accent) !important;
+  outline-offset: 2px;
+}
+
+/* ---------- Small polish ---------- */
+.pageTitleWithDefaultLogo {
+  filter: brightness(1.1);
+}
+
+.material-icons {
+  /* keep icons crisp */
+}
+
+.paperList, .visualCardBox {
+  color: #ddd;
+}
+
+.guide-channelHeaderCell, .guide-headerTimeslotsColumn {
+  background: #1a1a1a !important;
+}
+
+.programCell-active {
+  background: #2f2f2f !important;
+}
+
+.programCell-movie {
+  background: #2a2a2a !important;
+}
+
+.channelPrograms {
+  border-color: rgba(255,255,255,0.04) !important;
+}
+
+.ratingbutton-icon-withrating {
+  color: var(--plex-accent) !important;
+}
+
+/* Login page */
+#loginPage .padded-left.padded-right.padded-bottom-page {
+  background: transparent;
+}
+
+#loginPage .readOnlyContent,
+#loginPage form {
+  color: #eee;
+}
