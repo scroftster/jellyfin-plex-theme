@@ -1,25 +1,47 @@
 # Jellyfin Plex Theme
 
-A custom CSS theme that gives Jellyfin a Plex-inspired look: dark graphite surfaces, Plex gold accents, cleaner poster cards, and a more cinematic detail/player style.
+A CSS-only, Plex-inspired theme for **Jellyfin Web**: dark graphite surfaces, Plex-gold accents, cleaner poster cards, no Favorites section, and libraries in the left drawer instead of the Home page top row.
 
-## Install (recommended)
+## Install (recommended — jsDelivr)
 
-In Jellyfin:
+> Use jsDelivr, **not** `raw.githubusercontent.com`. GitHub serves raw files as
+> `text/plain` with `X-Content-Type-Options: nosniff`, so browsers reject the
+> `@import` as a stylesheet. jsDelivr serves `text/css`.
 
-1. Go to **Dashboard → General**.
-2. Scroll to **Custom CSS**.
-3. Paste:
+1. Open **Jellyfin Web** in a browser (this does not affect native/mobile/TV apps).
+2. Put this line in the Custom CSS field:
 
 ```css
-@import url("https://raw.githubusercontent.com/scroftster/jellyfin-plex-theme/main/theme.css");
+@import url("https://cdn.jsdelivr.net/gh/scroftster/jellyfin-plex-theme@main/theme.css");
 ```
 
-4. Click **Save**.
-5. Hard refresh the web app (`Ctrl+F5` / `Cmd+Shift+R`).
+3. **Save**, then hard refresh (`Cmd+Shift+R` in Brave/Chrome, `Ctrl+F5` in Windows).
 
-## Install (manual)
+### Where the Custom CSS field is
 
-Copy the contents of [`theme.css`](./theme.css) into **Dashboard → General → Custom CSS** and save.
+- **Jellyfin 10.11 and newer:** `Settings → Display → Custom CSS` (per user, applies to that browser/device). Jellyfin removed admin-dashboard CSS injection in 10.11 for security reasons.
+- **Older versions (≤10.10):** `Dashboard → General → Custom CSS` (server-wide). Some builds also expose it under `Dashboard → Branding`.
+
+If you do not see the field, you are likely on 10.11+ and must use your own **user Settings → Display** page, not the admin Dashboard.
+
+## Install (manual paste)
+
+Copy the full contents of [`theme.css`](./theme.css) into the Custom CSS field, save, and hard refresh.
+
+## Verify it is actually loading
+
+Before debugging selectors, confirm CSS injection works at all. Temporarily replace the field with:
+
+```css
+body { background: #ff0000 !important; }
+```
+
+Save and hard refresh.
+
+- **Page turns red:** CSS is loading — the theme issue is selector/version mismatch (see below).
+- **No change:** you are either in a client that does not support custom CSS, the wrong field, or the save did not apply. Custom CSS is only supported in Jellyfin Web; native apps, Jellyfin Vue, and the 10.11+ admin dashboard do not apply it.
+
+Also check the browser console (DevTools → Console) for a message like *"Refused to apply style ... MIME type ('text/plain')"* — that means a raw GitHub URL is still being used.
 
 ## What it changes
 
@@ -29,26 +51,14 @@ Copy the contents of [`theme.css`](./theme.css) into **Dashboard → General →
 - Poster cards with hover lift + stronger play overlay
 - More cinematic item detail backdrop treatment
 - Styled dialogs, inputs, menus, and playback OSD
-- Subtle rounded corners and shadows
+- Favorites hidden; libraries moved to the left drawer (Home "My Media" row hidden)
 
 ## Notes
 
-- This is a **CSS-only** theme (no plugin install required).
-- It targets Jellyfin Web 10.9+ (including 10.10/10.11). Some selectors may need small tweaks across Jellyfin versions.
-- It themes the web UI. Official mobile/TV apps have limited or no custom-CSS support.
-- For best results, use Jellyfin's default dark theme as the base.
-
-## Customize
-
-Edit the variables at the top of `theme.css`:
-
-```css
-:root {
-  --plex-bg: #1f1f1f;
-  --plex-accent: #e5a00d; /* Plex gold */
-}
-```
+- CSS-only: no plugin install required.
+- Targets Jellyfin Web 10.9+ class names. Jellyfin 10.11+ changed parts of the dashboard DOM; the main home/library/detail pages still work, but some dashboard pages may look partly unstyled. If a specific page looks wrong, send a screenshot and I will add matching selectors.
+- Hard refresh is required after every CSS change (browser caches the stylesheet).
 
 ## Files
 
-- `theme.css` - the theme
+- `theme.css` — the theme

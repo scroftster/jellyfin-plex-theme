@@ -2,10 +2,13 @@
  * Jellyfin Plex Theme
  * A Plex-inspired dark theme for Jellyfin (10.9+ / 10.10 / 10.11).
  *
- * Install: Dashboard > General > Custom CSS
- *   @import url("https://raw.githubusercontent.com/scroftster/jellyfin-plex-theme/main/theme.css");
- *
- * Or paste this file's contents directly into Custom CSS.
+ * Install (Jellyfin Web only):
+ *   - Jellyfin 10.11+: Settings > Display > Custom CSS (per user)
+ *   - Older: Dashboard > General > Custom CSS
+ *   Use the jsDelivr URL below, NOT raw.githubusercontent.com (GitHub serves
+ *   text/plain + nosniff, so browsers refuse it as a stylesheet):
+ *     @import url("https://cdn.jsdelivr.net/gh/scroftster/jellyfin-plex-theme@main/theme.css");
+ * Or paste this file's contents directly into that field.
  */
 
 :root {
