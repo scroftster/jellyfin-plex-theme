@@ -51,6 +51,93 @@
   --jf-palette-primary-dark: #c4870a;
 }
 
+/* ---------- Jellyfin 12 Modern (React / MUI) ---------- */
+/* Jellyfin 12 defines its palette on html[data-theme="dark"], which is more
+   specific than :root, so the overrides must be repeated here to win. */
+html[data-theme="dark"] {
+  --jf-palette-primary-main: #e5a00d;
+  --jf-palette-primary-mainChannel: 229 160 13;
+  --jf-palette-primary-contrastText: #141414;
+  --jf-palette-primary-light: #f5b31a;
+  --jf-palette-primary-dark: #c4870a;
+  --jf-palette-secondary-main: #e5a00d;
+  --jf-palette-secondary-mainChannel: 229 160 13;
+  --jf-palette-secondary-contrastText: #141414;
+  --jf-palette-AppBar-defaultBg: rgba(26, 26, 26, 0.94);
+  --jf-palette-AppBar-transparentBg: rgba(26, 26, 26, 0.72);
+  --jf-card-borderRadius: 4px;
+  --jf-palette-error-main: #ef4444;
+  --jf-palette-error-light: #f87171;
+  --jf-palette-error-dark: #b91c1c;
+}
+
+html[data-theme="dark"] body,
+html[data-theme="dark"] #reactRoot,
+html[data-theme="dark"] .BackgroundContainer,
+html[data-theme="dark"] .backgroundContainer {
+  background-color: var(--plex-bg) !important;
+  color: var(--plex-text) !important;
+}
+
+html[data-theme="dark"] header.MuiAppBar-root,
+html[data-theme="dark"] .MuiAppBar-root {
+  background: rgba(26, 26, 26, 0.94) !important;
+  color: var(--plex-text) !important;
+  border-bottom: 1px solid var(--plex-border) !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="dark"] .MuiDrawer-paper,
+html[data-theme="dark"] .MuiMenu-paper,
+html[data-theme="dark"] .MuiDialog-paper {
+  background: var(--plex-sidebar) !important;
+  color: var(--plex-text) !important;
+  border: 1px solid var(--plex-border) !important;
+}
+
+html[data-theme="dark"] .MuiDrawer-paper .MuiListItemButton-root.Mui-selected,
+html[data-theme="dark"] .MuiDrawer-paper .MuiListItemButton-root:hover {
+  background: var(--plex-sidebar-hover) !important;
+}
+html[data-theme="dark"] .MuiDrawer-paper .MuiListItemButton-root.Mui-selected .MuiListItemIcon-root,
+html[data-theme="dark"] .MuiDrawer-paper .MuiListItemButton-root.Mui-selected .MuiTypography-root {
+  color: var(--plex-accent) !important;
+}
+html[data-theme="dark"] .MuiDrawer-paper .MuiListSubheader-root {
+  color: var(--plex-muted) !important;
+  font-size: 0.75rem !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.08em !important;
+}
+
+html[data-theme="dark"] .MuiButton-root.MuiButton-colorPrimary,
+html[data-theme="dark"] .MuiFab-root.MuiFab-primary {
+  background: var(--plex-accent) !important;
+  color: #141414 !important;
+  font-weight: 600 !important;
+}
+html[data-theme="dark"] .MuiButton-root.MuiButton-colorPrimary:hover,
+html[data-theme="dark"] .MuiFab-root.MuiFab-primary:hover {
+  background: var(--plex-accent-hover) !important;
+}
+html[data-theme="dark"] .MuiTabs-indicator { background: var(--plex-accent) !important; }
+html[data-theme="dark"] .Mui-selected.MuiTab-root,
+html[data-theme="dark"] .MuiTab-root.Mui-selected { color: var(--plex-accent) !important; }
+html[data-theme="dark"] .MuiCheckbox-root.Mui-checked,
+html[data-theme="dark"] .MuiRadio-root.Mui-checked,
+html[data-theme="dark"] .MuiSwitch-switchBase.Mui-checked {
+  color: var(--plex-accent) !important;
+}
+html[data-theme="dark"] .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track {
+  background-color: var(--plex-accent) !important;
+}
+html[data-theme="dark"] .MuiLinearProgress-bar { background: var(--plex-accent) !important; }
+html[data-theme="dark"] .MuiPaper-root { background-image: none !important; }
+html[data-theme="dark"] .MuiInputBase-root {
+  background: var(--plex-bg-elev) !important;
+  border-color: var(--plex-border) !important;
+}
+
 /* ---------- Base / background ---------- */
 html {
   color-scheme: dark;
@@ -834,18 +921,25 @@ div[data-role="controlgroup"] a.ui-btn-active {
 
 /* ---------- User request: hide Favorites + keep libraries in left drawer ---------- */
 
-/* Hide Favorites in drawer/nav */
+/* Hide Favorites in drawer/nav (legacy + Jellyfin 12 MUI) */
 a.navMenuOption[href*="favorites"],
 a.lnkMediaFolder[href*="favorites"],
 .navMenuOption.navMenuOption-favorites,
-button[data-id="favorites"] {
+button[data-id="favorites"],
+.MuiDrawer-paper a[href*="favorites"],
+.MuiDrawer-paper .MuiListItemButton-root[href*="favorites"],
+.MuiListItemButton-root[data-id="favorites"] {
   display: none !important;
 }
 
-/* Hide Favorites sections on Home */
+/* Hide Favorites sections on Home (legacy + Jellyfin 12) */
 #homeTab .verticalSection-myFavorites,
 #homeTab .verticalSection.favoritesSection,
 #homeTab [data-section="favorites"],
+#favoritesTab,
+.homeSectionsContainer #favoritesTab,
+.homeSectionsContainer .verticalSection-favorites,
+.verticalSection:has(.sectionTitle[aria-label="Favorites"]),
 .sectionFavorites {
   display: none !important;
 }
@@ -870,7 +964,10 @@ body:not(.homePage) .mainAnimatedPage:not(.homePage) .headerTabs.sectionTabs {
 /* Hide "My Media" (library cards) row on Home so libraries live in left drawer, not top */
 #homeTab .section0,
 #homeTab .myMediaSection,
-#homeTab .verticalSection-myMedia {
+#homeTab .verticalSection-myMedia,
+.homeSectionsContainer .verticalSection:has([data-type="CollectionFolder"]),
+.homeSectionsContainer .homeLibraryButton,
+.homeLibraryButtonContainer {
   display: none !important;
 }
 

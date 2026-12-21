@@ -56,7 +56,8 @@ Also check the browser console (DevTools → Console) for a message like *"Refus
 ## Notes
 
 - CSS-only: no plugin install required.
-- Targets Jellyfin Web 10.9+ class names. Jellyfin 10.11+ changed parts of the dashboard DOM; the main home/library/detail pages still work, but some dashboard pages may look partly unstyled. If a specific page looks wrong, send a screenshot and I will add matching selectors.
+- Supports both **Jellyfin 12's Modern (React/MUI)** UI and the **Desktop (Legacy)** UI, plus 10.9–10.11 legacy class names. It themes the main client (home, libraries, detail, player).
+- Jellyfin 12 **does not apply Custom CSS to the admin dashboard** (`/dashboard`) at all — that is a Jellyfin security decision, not a theme bug. After saving, navigate to the **Home** page to see the theme. Admin pages will stay default-styled.
 - Hard refresh is required after every CSS change (browser caches the stylesheet).
 
 ## Files
